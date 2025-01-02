@@ -1,0 +1,8 @@
+iterm2
+rectangle
+alt-tab
+discord
+vlc
+figma
+visual-studio-code
+sublime-text
