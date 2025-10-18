@@ -8,7 +8,7 @@ This repo contains info on all the apps/tools/settings I use for my macOS setup
 
 ## What Mac do I have?
 
-I am using a 2020 13" Macbook Air for on-the-go and a 2024 M4 Mac Mini for at home.
+I am using a 2020 MacBook Air for on-the-go and a 2024 M4 Mac Mini for at home.
 
 The specs for both machines:
 
@@ -75,7 +75,7 @@ I don't use the Dock at all. It takes up screen space, and I can use Alfred to l
 The built in spotlight search is a bit slow for me and usually has web search results as the default instead of apps or folders on my machine.
 
 ```sh
-brew install alfred
+brew install raycast
 ```
 
 ## Homebrew
@@ -96,12 +96,12 @@ After Homebrew is done installing, we will use it to install everything else we 
 
 ## Window Management
 
-I use [rectangle](https://rectangleapp.com/) to move and resize windows using keyboard shortcuts.
+I use [aerospace](https://github.com/nikitabobko/AeroSpace) to move and resize windows using keyboard shortcuts.
 
 Fluid and seamless window management is key to being productive while coding.
 
-```
-brew install rectangle
+```sh
+brew install --cask nikitabobko/tap/aerospace
 ```
 
 ## App Switching
@@ -146,7 +146,7 @@ itsycal shows the date, so I hide the date in the system menu bar widget:
 
 ## Other Apps I Use Daily
 
-- [keepingyouawake](https://keepingyouawake.app/) - Prevents my Mac from going to sleep when I'm presenting / live streaming
+- [Musescore](https://musescore.com/) - Open-source sheet music app
 - [discord](https://discord.com/) - Messaging / Community
 - [vlc](https://www.videolan.org/) - I use VLC to watch videos instead of the built in QuickTime.
 - [figma](https://www.figma.com/) - Image editor
@@ -156,7 +156,7 @@ itsycal shows the date, so I hide the date in the system menu bar widget:
 You can install them in one go by placing them all into a text file and then running brew install:
 
 ```
-keepingyouawake
+musescore
 discord
 vlc
 figma
@@ -170,42 +170,25 @@ xargs brew install < apps.txt
 
 ## Terminal
 
-I prefer [iTerm2](https://iterm2.com/) because:
+I prefer [ghostty](https://ghostty.org/) because:
 
 - Lots of customization options
-- Clickable links
-- Native OS notifications
+- Fast
+- Shaders and background options
 
-Checkout their documentation for more info on what iTerm2 can do: [https://iterm2.com/documentation.html](https://iterm2.com/documentation.html)
+Checkout their documentation for more info on what Ghostty can do: [Ghostty Docs](https://ghostty.org/docs)
 
 ```
-brew install iterm2
+brew install Ghostty
 ```
 
-Once installed, launch it and customize the settings / preferences to your liking. These are my preferred settings:
-
-- Appearance
-  - Theme
-    - Minimal
-- Profiles
-  - Default
-    - General -> Working Directory -> Reuse previous session's directory
-    - Colors -> Basic Colors -> Foreground -> Lime Green
-    - Text -> Font -> GohuFont Pro
-      - You can download a nerd font [here](https://www.nerdfonts.com/font-downloads).
-      - I use [Cascadia Code](https://github.com/microsoft/cascadia-code?tab=readme-ov-file) in VS Code
-    - Keys -> Key Mappings -> Presets -> Natural Text Editing
-      - This allows me to use the [keyboard shortcuts](https://gist.github.com/w3cj/022081eda22081b82c52) I know and love inside of iTerm2
+Once installed, launch it and customize the settings to your liking. My preferred settings can be found in my [dotfiles](https://github.com/KayleeBeyene/dotfiles/tree/master/.config/ghostty)
 
 ### Shell
 
-Mac comes with `zsh` as the default [shell](https://en.wikipedia.org/wiki/Comparison_of_command_shells). `bash` is my preferred shell.
+Mac comes with `zsh` as the default [shell](https://en.wikipedia.org/wiki/Comparison_of_command_shells).
 
-I prefer bash because every remote linux machine I log into uses bash.
-
-If you're going to stick with `zsh`, checkout [Oh My Zsh](https://ohmyz.sh/) which gives you a bunch of customizations out of the box.
-
-#### Install Bash and set it as the default
+As 'zsh' is [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible, and supports plugins. I find it familiar and convenient to use.
 
 To see what shell is currently your default, run:
 
@@ -213,75 +196,20 @@ To see what shell is currently your default, run:
 echo $SHELL
 ```
 
-To install the latest version of bash:
+#### Customizing zsh with `.zshrc`
 
-```sh
-brew install bash
-```
+I have a custom `.zshrc` with all of my custom settings and plugins including a customized prompt (using [starship](https://starship.rs/)), aliases, colors and more.
 
-Then, determine where bash got installed:
+I store my `.zshrc` file on [github here](https://github.com/KayleeBeyene/dotfiles/blob/master/.zshrc) so I can copy it over to any machine I'm setting up.
 
-```sh
-which bash
-```
+#### Commands used by my `.zshrc` file
 
-This will likely print `/usr/local/bin/bash`.
-
-We now need to add this to our `/etc/shells` file so we can set it as our default shell.
-
-Open up the `/etc/shells` file in `nano` (a command line text editor) with super user privileges (you will need to type your password after running this command):
-
-```sh
-sudo nano /etc/shells
-```
-
-Command explained:
-
-- [`sudo`](https://en.wikipedia.org/wiki/Sudo) is a way of running a command with `super user` privileges.
-- [`nano`](https://en.wikipedia.org/wiki/GNU_nano) is an easy to use command line editor. As opposed to [`vi` or `vim`](<https://en.wikipedia.org/wiki/Vim_(text_editor)>).
-- `/etc/shells` is the file we need to edit / update.
-
-This will launch a command line editor. Add `/usr/local/bin/bash` to the file above the other list of shells.
-
-Press `CTRL+X` to close the file and then `Y` to confirm / save the changes.
-
-Now that `/usr/local/bin/bash` is in our `/etc/shells` file, we can set it as our default shell (you will need to enter your password for this command as well):
-
-```sh
-chsh -s /usr/local/bin/bash
-```
-
-Now that you've changed your shell, if you open up a new iTerm2 tab or close / re-open iTerm2, you should be presented with a `bash` shell!
-
-You can run the following to confirm you shell has changed:
-
-```sh
-echo $SHELL
-```
-
-#### Customizing Bash with `.bash_profile`
-
-I have a custom `.bash_profile` with all of my custom settings including a customized prompt, aliases, PATH variables, colors and more.
-
-If you do not want to go through the process of customizing your `.bash_profile`, you can install [Oh My Bash](https://ohmybash.nntoan.com/) to get a ton of customizations out of the box.
-
-I store my `.bash_profile` on [github here](https://github.com/kayleebeyene/dotfiles/.bash_profile) so I can copy it over to any machine I'm setting up.
-
-Copy this file (or create your own) in your home directory:
-
-```sh
-cd ~
-curl -O https://github.com/kayleebeyene/dotfiles/.bash_profile
-```
-
-#### Commands used by my .bash_profile
-
-- vcprompt - list the current branch if in a folder that is a git repo
 - [fortune](<https://en.wikipedia.org/wiki/Fortune_(Unix)>) - print a random quote / story / joke / poem.
 - [cowsay](https://en.wikipedia.org/wiki/Cowsay) - use a cowfile to say a random fortune
+- [cmatrix](https://github.com/abishekvashok/cmatrix) - CMatrix is based on the screensaver from The Matrix website. It shows text flying in and out in a terminal like as seen in "The Matrix" movie.
 
 ```sh
-brew install vcprompt
+brew install cmatrix
 brew install fortune
 brew install cowsay
 ```
@@ -308,7 +236,7 @@ git config --global user.name kayleebeyene
 
 git config --global user.email kaylee@null.computer
 
-git config --global core.editor nano
+git config --global core.editor nvim
 ```
 
 #### Other command line tools I use
@@ -321,22 +249,12 @@ brew install ffmpeg
 brew install imagemagick
 ```
 
-## VS Code
+## NeoVim
 
-VS Code is my preferred code editor.
+NeoVim is my preferred code editor.
 
-You can view all of my VS Code settings / extensions [here](https://github.com/kayleebeyene/vscode-settings).
+You can view all of my NeoVim settings / plugins [here](#)
 
-2 of the most notable settings are:
-
-```json
-{
-  "editor.linkedEditing": true,
-  "editor.snippetSuggestions": "top"
-}
+```sh
+brew install neovim
 ```
-
-- editor.linkedEditing
-  - Automatically edit a closing tag when editing an opening tag
-- editor.snippetSuggestions
-  - Puts the most relevant auto complete options at the top
