@@ -75,7 +75,7 @@ I don't use the Dock at all. It takes up screen space, and I can use Alfred to l
 The built in spotlight search is a bit slow for me and usually has web search results as the default instead of apps or folders on my machine.
 
 ```sh
-brew install raycast
+brew install --cask raycast
 ```
 
 ## Homebrew
