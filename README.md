@@ -52,7 +52,7 @@ I disable the Stage Manager and Widget features
   - General -> New Finder windows show -> Home Folder
     - I prefer to see my home folder in each new finder window instead of recent documents
   - Advanced -> Show all filename extensions -> Yes
-  - Advanced -> Show warning before changing an extension -> No
+  - Advanced -> Show warning before changing an extension -> Yes
   - Advanced -> When performing a search -> Search the current folder
 - View
   - Show Status Bar
